@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>---Teste----Simulação</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+      text-align: center;
+    }
+    .api-section {
+      background: #fff;
+      padding: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 12px;
+      background: #0078d7;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005ea6;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      padding: 15px;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #555;
+    }
+    .card p {
+      font-size: 24px;
+      color: #0078d7;
+      margin: 8px 0 0 0;
+    }
+    .log {
+      margin-top: 20px;
+      background: #1e1e1e;
+      color: #00ff88;
+      padding: 10px;
+      border-radius: 8px;
+      height: 200px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    .alerta {
+      background: #ff5555;
+      color: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>----</h1>
+
+  <div class="api-section">
+    <label>API:</label>
+    <input id="apiKey" type="text" placeholder="Cole aqui sua chave API do Chatbase" />
+    <button onclick="iniciarMonitoramento()">Iniciar</button>
+  </div>
+
+  <div id="alerta" class="alerta" style="display:none;"></div>
+
+  <div class="metrics">
+    <div class="card">
+      <h3>Interações Ativas</h3>
+      <p id="interacoes">0</p>
+    </div>
+    <div class="card">
+      <h3>Taxa de Fallback (%)</h3>
+      <p id="fallback">0%</p>
+    </div>
+    <div class="card">
+      <h3>Tempo Médio de Resposta</h3>
+      <p id="tempo">0s</p>
+    </div>
+    <div class="card">
+      <h3>Conversas Totais Hoje</h3>
+      <p id="conversas">0</p>
+    </div>
+    <div class="card">
+      <h3>Usuários Ativos</h3>
+      <p id="usuarios">0</p>
+    </div>
+  </div>
+
+  <h2>Log</h2>
+  <div id="eventLog" class="log"></div>
+
+  <script>
+    let apiKey = "";
+    let contador = 0;
+
+    function iniciarMonitoramento() {
+      apiKey = document.getElementById("apiKey").value.trim();
+      if (!apiKey) {
+        alert("Por favor, insira sua chave API do Chatbase.");
+        return;
+      }
+      adicionarLog("✅ Monitoramento iniciado com sucesso...");
+      adicionarLog("📡 Consultando API Chatbase...");
+      simularAtualizacao();
+    }
+
+    // Função simulada (substituir por API real se desejar)
+    function simularAtualizacao() {
+      setInterval(() => {
+        contador++;
+        const interacoes = Math.floor(Math.random() * 50);
+        const fallback = Math.floor(Math.random() * 20);
+        const tempo = (Math.random() * 5).toFixed(2);
+        const conversas = contador * 3;
+        const usuarios = Math.floor(Math.random() * 15);
+
+        document.getElementById("interacoes").innerText = interacoes;
+        document.getElementById("fallback").innerText = fallback + "%";
+        document.getElementById("tempo").innerText = tempo + "s";
+        document.getElementById("conversas").innerText = conversas;
+        document.getElementById("usuarios").innerText = usuarios;
+
+        // Simula alertas:
+        if (Math.random() < 0.05) {
+          mostrarAlerta("⚠️ Interação enviada, mas não chegou ao Chatbase!");
+        } else if (Math.random() < 0.05) {
+          mostrarAlerta("⚠️ Interação chegou ao Chatbase, mas não houve resposta!");
+        }
+
+        adicionarLog(`Evento recebido → Interações:${interacoes} | Fallback:${fallback}% | Tempo:${tempo}s`);
+      }, 1000); // ← Intervalo reduzido para 1s
+    }
+
+    function mostrarAlerta(msg) {
+      const alerta = document.getElementById("alerta");
+      alerta.style.display = "block";
+      alerta.innerText = msg;
+      setTimeout(() => alerta.style.display = "none", 5000);
+      adicionarLog(msg);
+    }
+
+    function adicionarLog(mensagem) {
+      const log = document.getElementById("eventLog");
+      const hora = new Date().toLocaleTimeString();
+      log.innerHTML += `[${hora}] ${mensagem}<br>`;
+      log.scrollTop = log.scrollHeight;
+    }
+  </script>
+</body>
+</html>
